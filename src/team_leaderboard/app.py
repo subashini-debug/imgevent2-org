@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hmac
 import os
+import tempfile
 from pathlib import Path
 from typing import Annotated
 
@@ -13,7 +14,12 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
-from .db import LeaderboardStore, TeamAlreadyExistsError, TeamNotFoundError
+from .db import (
+    LeaderboardStore,
+    PostgresStore,
+    TeamAlreadyExistsError,
+    TeamNotFoundError,
+)
 from .events import EventBroker
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -54,14 +60,29 @@ def create_app(
     organizer_pin: str | None = None,
 ) -> FastAPI:
     """Create and configure the Team Leaderboard FastAPI application."""
-    resolved_db = Path(db_path or os.getenv("DATABASE_PATH", str(DEFAULT_DB_PATH)))
     configured_pin = (
         organizer_pin
         if organizer_pin is not None
         else os.getenv("ORGANIZER_PIN", "")
     ).strip()
 
-    store = LeaderboardStore(resolved_db)
+    postgres_dsn = (
+        os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL") or ""
+    ).strip()
+    if db_path is not None:
+        store: LeaderboardStore | PostgresStore = LeaderboardStore(Path(db_path))
+    elif postgres_dsn:
+        store = PostgresStore(postgres_dsn)
+    else:
+        env_db_path = os.getenv("DATABASE_PATH")
+        if env_db_path:
+            resolved_db = Path(env_db_path)
+        elif os.getenv("VERCEL"):
+            resolved_db = Path(tempfile.gettempdir()) / "leaderboard.db"
+        else:
+            resolved_db = DEFAULT_DB_PATH
+        store = LeaderboardStore(resolved_db)
+
     broker = EventBroker()
     templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 

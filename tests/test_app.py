@@ -146,3 +146,20 @@ def test_optional_organizer_pin_enforcement(tmp_path: Path) -> None:
     )
     assert ok.status_code == 200
     assert ok.json()["team"]["score"] == 10
+
+
+def test_vercel_env_uses_writable_temp_sqlite_path(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import tempfile
+
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.delenv("POSTGRES_URL", raising=False)
+    monkeypatch.delenv("DATABASE_PATH", raising=False)
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+
+    vercel_app = create_app()
+    assert vercel_app.state.store.db_path == tmp_path / "leaderboard.db"
+    vercel_client = TestClient(vercel_app)
+    assert vercel_client.get("/api/health").status_code == 200
