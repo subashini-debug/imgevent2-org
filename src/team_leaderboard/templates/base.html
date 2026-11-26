@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ event_title }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-page="{{ active_tab }}">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">LIVE</span>
+        <div>
+          <h1 class="brand-title" id="eventTitleHeading">{{ event_title }}</h1>
+          <p class="brand-subtitle">Team Registration &amp; Scoring Platform</p>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/" class="nav-link {% if active_tab == 'register' %}active{% endif %}">Enter Team</a>
+        <a href="/organizer" class="nav-link {% if active_tab == 'organizer' %}active{% endif %}">Organizer</a>
+        <a href="/leaderboard" class="nav-link {% if active_tab == 'leaderboard' %}active{% endif %}">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer container">
+    <div class="status-pill" id="liveStatusPill">
+      <span class="status-dot" id="liveStatusDot"></span>
+      <span id="liveStatusText">Connecting live updates...</span>
+    </div>
+    <span class="footer-meta" id="teamCountMeta">{{ initial_state.team_count }} teams registered</span>
+  </footer>
+
+  <script id="initialStateJson" type="application/json">{{ initial_state | tojson }}</script>
+  <script src="/static/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

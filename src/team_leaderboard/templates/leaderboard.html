@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Leaderboard | {{ event_title }}{% endblock %}
+
+{% block content %}
+<section class="stack-lg">
+  <div class="leaderboard-header row-between wrap gap-md">
+    <div>
+      <span class="eyebrow">Live Standings</span>
+      <h2 id="leaderboardEventTitle">{{ event_title }}</h2>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat-box">
+        <span class="stat-label">Teams</span>
+        <strong class="stat-value" id="statTeamCount">{{ initial_state.team_count }}</strong>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Top Score</span>
+        <strong class="stat-value" id="statTopScore">0</strong>
+      </div>
+      <a href="/" class="btn btn-ghost">+ Register Team</a>
+      <a href="/organizer" class="btn btn-secondary">Score Teams</a>
+    </div>
+  </div>
+
+  <div id="podiumGrid" class="podium-grid"></div>
+
+  <div class="card">
+    <div class="card-header row-between">
+      <h3>Full Rankings</h3>
+      <span class="muted small" id="lastUpdatedLabel">Waiting for updates</span>
+    </div>
+    <div id="leaderboardTableContainer" class="table-wrap"></div>
+  </div>
+</section>
+{% endblock %}

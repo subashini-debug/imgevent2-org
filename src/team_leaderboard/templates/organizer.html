@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Organizer Console | {{ event_title }}{% endblock %}
+
+{% block content %}
+<section class="stack-lg">
+  <div class="card organizer-banner">
+    <div class="row-between wrap gap-md">
+      <div>
+        <span class="eyebrow">Organizer Workspace</span>
+        <h2>Score Teams &amp; Manage Event</h2>
+        <p class="muted">Assign or adjust scores in real time. Every update instantly refreshes the public leaderboard.</p>
+      </div>
+
+      <div class="row-actions wrap">
+        <a href="/leaderboard" class="btn btn-primary">Open Live Leaderboard</a>
+      </div>
+    </div>
+
+    {% if pin_required %}
+    <div class="pin-bar">
+      <label for="organizerPinInput">Organizer PIN</label>
+      <input id="organizerPinInput" type="password" placeholder="Enter PIN to authorize updates" autocomplete="off">
+      <span class="muted small">Required by server configuration</span>
+    </div>
+    {% endif %}
+
+    <div class="controls-grid">
+      <form id="eventTitleForm" class="inline-form">
+        <label for="eventTitleInput" class="sr-only">Event Title</label>
+        <input id="eventTitleInput" type="text" maxlength="120" value="{{ event_title }}" placeholder="Event Title">
+        <button type="submit" class="btn btn-secondary">Update Title</button>
+      </form>
+
+      <form id="organizerAddTeamForm" class="inline-form">
+        <label for="organizerTeamNameInput" class="sr-only">Add Team Name</label>
+        <input id="organizerTeamNameInput" type="text" maxlength="80" placeholder="Quick-add team name...">
+        <button type="submit" class="btn btn-secondary">Add Team</button>
+      </form>
+    </div>
+
+    <div id="organizerFeedback" class="feedback hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header row-between wrap gap-md">
+      <div>
+        <h3>Team Scoring Table</h3>
+        <p class="muted small">Edit scores directly or use quick +/- buttons, then save individual rows or save all changes at once.</p>
+      </div>
+
+      <div class="row-actions wrap">
+        <input id="teamSearchInput" type="search" class="search-input" placeholder="Filter teams...">
+        <button type="button" class="btn btn-primary" id="saveAllScoresBtn">Save All Scores</button>
+        <button type="button" class="btn btn-warn" id="resetScoresBtn">Reset Scores</button>
+        <button type="button" class="btn btn-danger" id="clearTeamsBtn">Clear All Teams</button>
+      </div>
+    </div>
+
+    <div id="organizerTeamsContainer" class="table-wrap"></div>
+  </div>
+</section>
+{% endblock %}

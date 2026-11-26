@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Enter Your Team | {{ event_title }}{% endblock %}
+
+{% block content %}
+<section class="hero-grid">
+  <div class="card card-accent">
+    <div class="card-header">
+      <span class="eyebrow">Participant Check-In</span>
+      <h2>Enter Your Team Name</h2>
+      <p class="muted">Register your team once to join the event. The organizer will score teams and publish live standings on the leaderboard.</p>
+    </div>
+
+    <form id="registerTeamForm" class="stack-form">
+      <div class="field">
+        <label for="teamNameInput">Team Name <span class="required">*</span></label>
+        <input
+          id="teamNameInput"
+          name="name"
+          type="text"
+          maxlength="80"
+          required
+          autocomplete="off"
+          placeholder="e.g. Quantum Foxes"
+        >
+      </div>
+
+      <div class="field">
+        <label for="teamMembersInput">Members or Tagline <span class="optional">(optional)</span></label>
+        <input
+          id="teamMembersInput"
+          name="members"
+          type="text"
+          maxlength="160"
+          autocomplete="off"
+          placeholder="e.g. Maya, Liam, Noah"
+        >
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="registerSubmitBtn">Register Team</button>
+        <a href="/leaderboard" class="btn btn-ghost">View Leaderboard</a>
+      </div>
+    </form>
+
+    <div id="registerFeedback" class="feedback hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header row-between">
+      <div>
+        <span class="eyebrow">Registered Roster</span>
+        <h3>Teams in the Event</h3>
+      </div>
+      <span class="count-badge" id="rosterCountBadge">{{ initial_state.team_count }}</span>
+    </div>
+
+    <div id="registeredTeamsList" class="roster-list"></div>
+  </div>
+</section>
+{% endblock %}
